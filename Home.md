@@ -1,3 +1,3 @@
 # WickedPDF
 
-[Getting Started](/getting-started)
+[Getting Started](/Getting-Started)
