@@ -1,1 +1,3 @@
-Welcome to the wicked_pdf wiki!
+# WickedPDF
+
+[Getting Started](/getting-started)
