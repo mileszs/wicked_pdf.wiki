@@ -1,3 +1,3 @@
 # WickedPDF
 
-[Getting Started - Installing wkhtmltopdf](wiki/Getting-Started)
+[Getting Started - Installing wkhtmltopdf](wiki/Getting-Started-Installing-wkhtmltopdf)
