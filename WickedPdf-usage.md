@@ -9,7 +9,7 @@ WickedPdf.config = {
    :orientation => 'Landscape'
    :page_size => 'Letter',
    :footer => { :html => {:template => "layouts/footer.pdf.erb"} }
-{
+}
 `
 
 or pass these options for specific pdf rendering in an action
