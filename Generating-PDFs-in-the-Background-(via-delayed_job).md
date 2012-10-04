@@ -16,7 +16,7 @@ Generating PDFs in your Rails app can be resource-intensive, especially if multi
     end
 
 ### Delayed Job
-I put this code in `/lib/generate_pdf_job` in my Rails app, but you can put it wherever it makes sense.
+I put this code in `/lib/generate_pdf_job` in my Rails app, but you can put it wherever it makes sense. Note that I'm not including any layouts when rendering my PDF view, because it's a standalone view without headers or footers. Also note that I'm passing a local 'doc' variable to the view, rather than an instance '@doc' variable.
 
     class GeneratePdfJob < Struct.new(:doc_id)
   
@@ -51,5 +51,28 @@ I put this code in `/lib/generate_pdf_job` in my Rails app, but you can put it w
         end
     
     end
+
+###View
+
+    <!DOCTYPE html>
+
+    <html>
+    <head>
+    	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    	<meta http-equiv="Content-Language" content="en-us" />
+    	<title>PDF Doc</title>
+    	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    	<%= wicked_pdf_stylesheet_link_tag 'pdf' %>
+    </head>
+    <body>
+
+      <% @doc = doc %>    
+      <div class="page">
+        <p>
+        The doc ID is: <%= @doc.id %>.
+        </p>
+      </div>
+      
+    </body>
 
 This is a very simple example. There's obviously lots of other stuff you could do in the "perform" method, like send an email with the PDF attached, and a number of other callbacks supported by delayed_job. Switching to background PDF generation made a huge difference in the CPU activity on my production server, simply because I no longer had multiple instances of wkhtmltopdf running at the same time.
