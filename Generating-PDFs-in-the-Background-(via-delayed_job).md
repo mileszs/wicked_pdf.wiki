@@ -10,8 +10,7 @@ Generating PDFs in your Rails app can be resource-intensive, especially if multi
         Delayed::Job.enqueue GeneratePdfJob.new(@doc.id)
 
         # update the status so nobody generates a PDF twice
-        @doc.status = 'queued'
-        @doc.save  
+        doc.update_attribute(:status, 'queued')
       end
 
     end
