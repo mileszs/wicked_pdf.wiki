@@ -75,5 +75,6 @@ This lives in `/app/views/docs/pdf.html.erb`
       </div>
       
     </body>
+    </html>
 
 This is a very simple example. There's obviously lots of other stuff you could do in the "perform" method, like send an email with the PDF attached, and a number of other callbacks supported by delayed_job. Switching to background PDF generation made a huge difference in the CPU activity on my production server, simply because I no longer had multiple instances of wkhtmltopdf running at the same time.
