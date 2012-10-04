@@ -53,6 +53,7 @@ I put this code in `/lib/generate_pdf_job` in my Rails app, but you can put it w
     end
 
 ###View
+This lives in `/app/views/docs/pdf.html.erb`
 
     <!DOCTYPE html>
 
