@@ -14,3 +14,20 @@ Suggested steps:
 5. `sudo chown root:root wkhtmltopdf-i386`
 
 6. `sudo cp wkhtmltopdf-i386 /usr/bin/wkhtmltopdf`
+
+-----------------------------------------------------------------------------------
+Windows 8 x64 Install
+
+1. Setup your wicked_pdf gem and bundle install
+
+2. Download the executable 
+http://code.google.com/p/wkhtmltopdf/downloads/detail?name=wkhtmltox-0.11.0_rc1-installer.exe
+
+3. Put it in your #SITE directory
+
+4. create an initilizer called 'wicked_pdf.rb'
+ WickedPdf.config = {
+   :exe_path => '#SITE\wkhtmltopdf',
+ }
+
+5 make sure that your server is running in a context that can write to that location with any pdf files otherwise they will fail and be put in AppData\Local\Temp
