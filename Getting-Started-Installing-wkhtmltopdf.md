@@ -27,7 +27,9 @@ http://code.google.com/p/wkhtmltopdf/downloads/detail?name=wkhtmltox-0.11.0_rc1-
 
 4. create an initilizer called 'wicked_pdf.rb'
  WickedPdf.config = {
-   :exe_path => '#SITE\wkhtmltopdf',
+   :exe_path => '#SITE\wkhtmltopdf\wkhtmltopdf.exe',
  }
 
-5 make sure that your server is running in a context that can write to that location with any pdf files otherwise they will fail and be put in AppData\Local\Temp
+5 make sure that your server is running in a context that can write to that location with any pdf files otherwise they will fail, also don't miss the .exe part
+
+I plan to amend this as i get closer to production so that it works on my ubuntu server
