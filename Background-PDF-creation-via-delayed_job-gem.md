@@ -52,6 +52,14 @@ I put this code in `/lib/generate_pdf_job` in my Rails app, but you can put it w
     
     end
 
+But if you get an error like :
+
+    ActionView::Template::Error: undefined method `protect_against_forgery?' for #<ActionView::Base:0xc421704>
+
+you can define a **protect_against_forgery** method before the variable declaration **av** :
+
+    ActionView::Base.send(:define_method, :protect_against_forgery?) { false }
+
 ###View
 This lives in `/app/views/docs/pdf.html.erb`
 
