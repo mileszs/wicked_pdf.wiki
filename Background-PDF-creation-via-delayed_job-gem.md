@@ -25,6 +25,13 @@ I put this code in `/lib/generate_pdf_job` in my Rails app, but you can put it w
         # create an instance of ActionView, so we can use the render method outside of a controller
         av = ActionView::Base.new()
         av.view_paths = ActionController::Base.view_paths
+
+        # need these in case your view constructs any links or references any helper methods.
+        av.class_eval do
+          include Rails.application.routes.url_helpers
+          include ApplicationHelper
+        end
+
         pdf_html = av.render :template => "docs/pdf.html.erb", :layout => nil, :locals => {:doc => doc}
     
         # use wicked_pdf gem to create PDF from the doc HTML
