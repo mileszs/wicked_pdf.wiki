@@ -18,6 +18,8 @@ Generating PDFs in your Rails app can be resource-intensive, especially if multi
 ### Delayed Job
 I put this code in `/lib/generate_pdf_job` in my Rails app, but you can put it wherever it makes sense. Note that I'm not including any layouts when rendering my PDF view, because it's a standalone view without headers or footers. Also note that I'm passing a local 'doc' variable to the view, rather than an instance '@doc' variable.
 
+**NB!** In some cases it's better to use [cells](https://github.com/apotonick/cells) gem.
+
     class GeneratePdfJob < Struct.new(:doc_id)
   
       # delayed_job automatically looks for a "perform" method
