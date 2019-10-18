@@ -64,6 +64,16 @@ class GeneratePdfJob < Struct.new(:doc_id)
 end
 ```
 
+To get this to work in Rails 6, change 
+```
+av = ActionView::Base.new()
+av.view_paths = ActionController::Base.view_paths
+```
+to
+```
+av = ActionView::Base.new(ActionView::LookupContext.new(ActionView::ViewPaths.all_view_paths))
+```
+
 But if you get an error like :
 
 ```ruby
