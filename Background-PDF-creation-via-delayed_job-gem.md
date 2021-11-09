@@ -86,6 +86,10 @@ you can define a **protect_against_forgery** method before the variable declarat
 ActionView::Base.send(:define_method, :protect_against_forgery?) { false }
 ```
 
+### Rails 6.1
+
+You no longer need to create a view to render from. Simply use `ApplicationController.render` instead of `av.render` in the examples above and don't bother about creating `av` in the first place.
+
 ### View
 
 This lives in `/app/views/docs/pdf.html.erb`:
